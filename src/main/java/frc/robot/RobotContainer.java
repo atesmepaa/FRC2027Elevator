@@ -1,0 +1,34 @@
+// Copyright (c) FIRST and other WPILib contributors.
+// Open Source Software; you can modify and/or share it under the terms of
+// the WPILib BSD license file in the root directory of this project.
+
+package frc.robot;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.Subsystems.ElevatorSubsystem;
+
+public class RobotContainer {
+
+  private final ElevatorSubsystem elevator = new ElevatorSubsystem();
+  private final CommandXboxController primary = new CommandXboxController(0);
+
+  public RobotContainer() {
+    configureBindings();
+  }
+
+  private void configureBindings() {
+    primary.a().onTrue(elevator.runOnce(elevator::goToTop));
+    primary.x().onTrue(elevator.runOnce(elevator::goToMid));
+    primary.b().onTrue(elevator.runOnce(elevator::goToBottom));
+
+    primary.povUp().onTrue(elevator.resetPositionTo(170));
+    primary.povDown().onTrue(elevator.resetPositionTo(0));
+
+  }
+
+  public Command getAutonomousCommand() {
+    return Commands.print("No autonomous command configured");
+  }
+}
